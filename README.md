@@ -9,6 +9,7 @@
 ## What it does
 
 - **Discovery**: crawls GitHub topic `dsh-plugin` (top ~500 repos by stars; rate-limit friendly pacing, first load ~30s, then 10-minute cache) and filters topic-squatting noise
+- **Exact lookup**: the npm bundle also checks the latest loaded daily snapshot for an exact repository name outside the live window. Use `owner/name` for ambiguous names. A match triggers one cached request for that public repository on GitHub to check its identity and topic. Free-text queries stay local. This does not extend the default rankings.
 - **Trust signals**: badges for `精选` (human-curated) and community compatibility verdicts (`兼容` / `需适配` / `已删除` / `关注`)
 - **Ranking & filtering**: by total stars / recent surge / newest / last push (asc/desc toggle), instant search, language filter; cards show `★ N (+M)` daily star delta when snapshot data covers the repo
 - **Install funnel**: click Install → verify the repo declares `dsh.bundle.patch` in package.json (non-bundles are rejected) → show the exact command with an allowBuilds security warning → confirm → run `dsh plugin --profile <p> add github:owner/repo`
